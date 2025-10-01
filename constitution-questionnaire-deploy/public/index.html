@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体质单 - 中医体质调查问卷</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 主导航 -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-title">体质单</h1>
+                <div class="nav-links">
+                    <button id="questionnaire-btn" class="nav-btn active">问卷调查</button>
+                    <button id="admin-btn" class="nav-btn">后台管理</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 问卷页面 -->
+        <div id="questionnaire-page" class="page active">
+            <div class="container">
+                <div class="questionnaire-header">
+                    <h2>中医体质调查问卷</h2>
+                    <p class="subtitle">请详细如实填写，供专业医师参考</p>
+                </div>
+
+                <form id="questionnaire-form" class="questionnaire-form">
+                    <!-- 基本信息 -->
+                    <div class="section">
+                        <h3>基本信息</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="wechat-name">微信名：</label>
+                                <input type="text" id="wechat-name" name="wechatName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">年龄：</label>
+                                <input type="number" id="age" name="age" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">性别：</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">请选择</option>
+                                    <option value="男">男</option>
+                                    <option value="女">女</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="height">身高(cm)：</label>
+                                <input type="number" id="height" name="height" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">体重(kg)：</label>
+                                <input type="number" id="weight" name="weight" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">居住地：</label>
+                                <input type="text" id="location" name="location" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="is-pregnant">是否是孕妇：</label>
+                                <select id="is-pregnant" name="isPregnant" required>
+                                    <option value="">请选择</option>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="major-disease">是否有重大疾病史：</label>
+                                <select id="major-disease" name="majorDisease" required>
+                                    <option value="">请选择</option>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 症状自诉 -->
+                    <div class="section">
+                        <h3>症状自诉</h3>
+                        <div class="form-group">
+                            <label for="main-symptom">1. 目前最痛苦的症状是什么？</label>
+                            <textarea id="main-symptom" name="mainSymptom" rows="3" placeholder="请详细描述您目前最痛苦的症状"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="symptom-history">2. 症状出现时间以及具体经历经过，自述原因：</label>
+                            <textarea id="symptom-history" name="symptomHistory" rows="4" placeholder="请描述症状出现的时间、经历过程和您认为的原因"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="medication-diet">3. 长期或突发症状历史，已用药及药后身体变化。长期饮食爱好，生冷寒凉瓜果吃的多吗？</label>
+                            <textarea id="medication-diet" name="medicationDiet" rows="4" placeholder="请描述用药历史、饮食爱好等"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="other-symptoms">4. 还有哪些不舒服的症状？</label>
+                            <textarea id="other-symptoms" name="otherSymptoms" rows="3" placeholder="请描述其他不舒服的症状"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 寒热情况 -->
+                    <div class="section">
+                        <h3>一、寒热</h3>
+                        <div class="form-group">
+                            <label for="afraid-wind">怕风吗？</label>
+                            <select id="afraid-wind" name="afraidWind">
+                                <option value="">请选择</option>
+                                <option value="不怕风">不怕风</option>
+                                <option value="有点怕风">有点怕风</option>
+                                <option value="很怕风">很怕风</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="afraid-cold">怕冷吗？</label>
+                            <select id="afraid-cold" name="afraidCold">
+                                <option value="">请选择</option>
+                                <option value="不怕冷">不怕冷</option>
+                                <option value="有点怕冷">有点怕冷</option>
+                                <option value="很怕冷">很怕冷</option>
+                                <option value="非常怕冷">非常怕冷</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="clothes-help-cold">添衣能否缓解怕冷？</label>
+                            <select id="clothes-help-cold" name="clothesHelpCold">
+                                <option value="">请选择</option>
+                                <option value="能缓解">能缓解</option>
+                                <option value="部分缓解">部分缓解</option>
+                                <option value="不能缓解">不能缓解</option>
+                                <option value="不怕冷">不怕冷</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="afraid-heat">怕热吗？</label>
+                            <select id="afraid-heat" name="afraidHeat">
+                                <option value="">请选择</option>
+                                <option value="不怕热">不怕热</option>
+                                <option value="有点怕热">有点怕热</option>
+                                <option value="很怕热">很怕热</option>
+                                <option value="非常怕热">非常怕热</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="limbs-temperature">四肢日常发冷还是发热？</label>
+                            <select id="limbs-temperature" name="limbsTemperature">
+                                <option value="">请选择</option>
+                                <option value="四肢温暖">四肢温暖</option>
+                                <option value="四肢发冷">四肢发冷</option>
+                                <option value="四肢发热">四肢发热</option>
+                                <option value="手冷脚热">手冷脚热</option>
+                                <option value="手热脚冷">手热脚冷</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="body-feeling">自觉发紧还是发胀？</label>
+                            <select id="body-feeling" name="bodyFeeling">
+                                <option value="">请选择</option>
+                                <option value="正常">正常</option>
+                                <option value="发紧">发紧</option>
+                                <option value="发胀">发胀</option>
+                                <option value="时紧时胀">时紧时胀</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 疼痛发烧 -->
+                    <div class="section">
+                        <h3>二、疼痛发烧 酸软</h3>
+                        <div class="form-group">
+                            <label for="head-neck-pain">头颈肩是否疼痛？</label>
+                            <select id="head-neck-pain" name="headNeckPain">
+                                <option value="">请选择</option>
+                                <option value="不痛">不痛</option>
+                                <option value="偶尔痛">偶尔痛</option>
+                                <option value="经常痛">经常痛</option>
+                                <option value="持续痛">持续痛</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="body-pain">胁腰背腿是否疼痛？</label>
+                            <select id="body-pain" name="bodyPain">
+                                <option value="">请选择</option>
+                                <option value="不痛">不痛</option>
+                                <option value="偶尔痛">偶尔痛</option>
+                                <option value="经常痛">经常痛</option>
+                                <option value="持续痛">持续痛</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pain-type">疼痛性质？</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="painType" value="紧痛"> 紧痛</label>
+                                <label><input type="checkbox" name="painType" value="胀痛"> 胀痛</label>
+                                <label><input type="checkbox" name="painType" value="刺痛"> 刺痛</label>
+                                <label><input type="checkbox" name="painType" value="酸痛"> 酸痛</label>
+                                <label><input type="checkbox" name="painType" value="隐痛"> 隐痛</label>
+                                <label><input type="checkbox" name="painType" value="灰痛"> 灰痛</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dizziness">头晕吗？</label>
+                            <select id="dizziness" name="dizziness">
+                                <option value="">请选择</option>
+                                <option value="不晕">不晕</option>
+                                <option value="偶尔晕">偶尔晕</option>
+                                <option value="经常晕">经常晕</option>
+                                <option value="持续晕">持续晕</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fever">发烧吗？</label>
+                            <select id="fever" name="fever">
+                                <option value="">请选择</option>
+                                <option value="不发烧">不发烧</option>
+                                <option value="偶尔发烧">偶尔发烧</option>
+                                <option value="经常发烧">经常发烧</option>
+                                <option value="低烧">低烧</option>
+                                <option value="高烧">高烧</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="afternoon-fever">是否下午开始发烧？</label>
+                            <select id="afternoon-fever" name="afternoonFever">
+                                <option value="">请选择</option>
+                                <option value="不是">不是</option>
+                                <option value="偶尔是">偶尔是</option>
+                                <option value="经常是">经常是</option>
+                                <option value="不发烧">不发烧</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="leg-weakness">有没有腿酸胀、酸痛、酸软情况？</label>
+                            <select id="leg-weakness" name="legWeakness">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="偶尔有">偶尔有</option>
+                                <option value="经常有">经常有</option>
+                                <option value="很严重">很严重</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 咳嗽鼻塞 -->
+                    <div class="section">
+                        <h3>三、咳嗽鼻塞情况</h3>
+                        <div class="form-group">
+                            <label for="cough">咳嗽吗？</label>
+                            <select id="cough" name="cough">
+                                <option value="">请选择</option>
+                                <option value="不咳嗽">不咳嗽</option>
+                                <option value="偶尔咳嗽">偶尔咳嗽</option>
+                                <option value="经常咳嗽">经常咳嗽</option>
+                                <option value="持续咳嗽">持续咳嗽</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cough-strength">咳嗽是否有力？</label>
+                            <select id="cough-strength" name="coughStrength">
+                                <option value="">请选择</option>
+                                <option value="不咳嗽">不咳嗽</option>
+                                <option value="咳嗽有力">咳嗽有力</option>
+                                <option value="咳嗽无力">咳嗽无力</option>
+                                <option value="时有力时无力">时有力时无力</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cough-frequency">咳嗽是否频繁？</label>
+                            <select id="cough-frequency" name="coughFrequency">
+                                <option value="">请选择</option>
+                                <option value="不咳嗽">不咳嗽</option>
+                                <option value="不频繁">不频繁</option>
+                                <option value="有点频繁">有点频繁</option>
+                                <option value="很频繁">很频繁</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phlegm-sound">咳嗽有无痰音？</label>
+                            <select id="phlegm-sound" name="phlegmSound">
+                                <option value="">请选择</option>
+                                <option value="不咳嗽">不咳嗽</option>
+                                <option value="没有痰音">没有痰音</option>
+                                <option value="有痰音">有痰音</option>
+                                <option value="痰音很重">痰音很重</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="has-phlegm">有没有痰？</label>
+                            <select id="has-phlegm" name="hasPhlegm">
+                                <option value="">请选择</option>
+                                <option value="没有痰">没有痰</option>
+                                <option value="有点痰">有点痰</option>
+                                <option value="痰多">痰多</option>
+                                <option value="痰很多">痰很多</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nasal-congestion">鼻塞吗？</label>
+                            <select id="nasal-congestion" name="nasalCongestion">
+                                <option value="">请选择</option>
+                                <option value="不鼻塞">不鼻塞</option>
+                                <option value="偶尔鼻塞">偶尔鼻塞</option>
+                                <option value="经常鼻塞">经常鼻塞</option>
+                                <option value="严重鼻塞">严重鼻塞</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="runny-nose">流鼻涕吗？</label>
+                            <select id="runny-nose" name="runnyNose">
+                                <option value="">请选择</option>
+                                <option value="不流鼻涕">不流鼻涕</option>
+                                <option value="偶尔流">偶尔流</option>
+                                <option value="经常流">经常流</option>
+                                <option value="流得很多">流得很多</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mucus-color">鼻涕和痰的颜色粘稠度？</label>
+                            <input type="text" id="mucus-color" name="mucusColor" placeholder="如：透明水样、白色粘稠、黄色浓痰等">
+                        </div>
+                        <div class="form-group">
+                            <label for="throat-swelling">咽喉扁桃体红肿吗？</label>
+                            <select id="throat-swelling" name="throatSwelling">
+                                <option value="">请选择</option>
+                                <option value="不红肿">不红肿</option>
+                                <option value="轻微红肿">轻微红肿</option>
+                                <option value="明显红肿">明显红肿</option>
+                                <option value="严重红肿">严重红肿</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 出汗情况 -->
+                    <div class="section">
+                        <h3>四、出汗情况及部位</h3>
+                        <div class="form-group">
+                            <label for="spontaneous-sweat">自汗？</label>
+                            <select id="spontaneous-sweat" name="spontaneousSweat">
+                                <option value="">请选择</option>
+                                <option value="不自汗">不自汗</option>
+                                <option value="偶尔自汗">偶尔自汗</option>
+                                <option value="经常自汗">经常自汗</option>
+                                <option value="一直自汗">一直自汗</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="easy-sweat">动不动就出汗？</label>
+                            <select id="easy-sweat" name="easySweat">
+                                <option value="">请选择</option>
+                                <option value="不容易出汗">不容易出汗</option>
+                                <option value="稍微活动就出汗">稍微活动就出汗</option>
+                                <option value="一点就出汗">一点就出汗</option>
+                                <option value="静坐也出汗">静坐也出汗</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sleep-sweat">入睡出汗（盗汗）？</label>
+                            <select id="sleep-sweat" name="sleepSweat">
+                                <option value="">请选择</option>
+                                <option value="不出汗">不出汗</option>
+                                <option value="偶尔出汗">偶尔出汗</option>
+                                <option value="经常出汗">经常出汗</option>
+                                <option value="每夜都出汗">每夜都出汗</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sweat-amount">汗多吗？</label>
+                            <select id="sweat-amount" name="sweatAmount">
+                                <option value="">请选择</option>
+                                <option value="不出汗">不出汗</option>
+                                <option value="汗少">汗少</option>
+                                <option value="汗量正常">汗量正常</option>
+                                <option value="汗多">汗多</option>
+                                <option value="汗很多">汗很多</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sweat-location">出汗部位？</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="sweatLocation" value="头部"> 头部</label>
+                                <label><input type="checkbox" name="sweatLocation" value="液下"> 液下</label>
+                                <label><input type="checkbox" name="sweatLocation" value="背部"> 背部</label>
+                                <label><input type="checkbox" name="sweatLocation" value="手心"> 手心</label>
+                                <label><input type="checkbox" name="sweatLocation" value="脚心"> 脚心</label>
+                                <label><input type="checkbox" name="sweatLocation" value="全身"> 全身</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 胸闷心悸 -->
+                    <div class="section">
+                        <h3>五、口苦、咽干、口渴，头晕？恶心呕吐？胸闷？心悸？</h3>
+                        <div class="form-group">
+                            <label for="bitter-mouth">口苦吗？</label>
+                            <select id="bitter-mouth" name="bitterMouth">
+                                <option value="">请选择</option>
+                                <option value="不苦">不苦</option>
+                                <option value="偶尔苦">偶尔苦</option>
+                                <option value="经常苦">经常苦</option>
+                                <option value="很苦">很苦</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dry-throat">咽干吗？</label>
+                            <select id="dry-throat" name="dryThroat">
+                                <option value="">请选择</option>
+                                <option value="不干">不干</option>
+                                <option value="偶尔干">偶尔干</option>
+                                <option value="经常干">经常干</option>
+                                <option value="很干">很干</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="thirsty">口渴吗？</label>
+                            <select id="thirsty" name="thirsty">
+                                <option value="">请选择</option>
+                                <option value="不渴">不渴</option>
+                                <option value="偶尔渴">偶尔渴</option>
+                                <option value="经常渴">经常渴</option>
+                                <option value="很渴">很渴</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nausea-vomit">恶心呕吐吗？</label>
+                            <select id="nausea-vomit" name="nauseaVomit">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="偶尔有">偶尔有</option>
+                                <option value="经常有">经常有</option>
+                                <option value="很严重">很严重</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="chest-tightness">胸闷吗？</label>
+                            <select id="chest-tightness" name="chestTightness">
+                                <option value="">请选择</option>
+                                <option value="不闷">不闷</option>
+                                <option value="偶尔闷">偶尔闷</option>
+                                <option value="经常闷">经常闷</option>
+                                <option value="很闷">很闷</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="palpitation">心悸吗？</label>
+                            <select id="palpitation" name="palpitation">
+                                <option value="">请选择</option>
+                                <option value="不心悸">不心悸</option>
+                                <option value="偶尔心悸">偶尔心悸</option>
+                                <option value="经常心悸">经常心悸</option>
+                                <option value="很明显">很明显</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="chest-pain">胸胁胀痛吗？</label>
+                            <select id="chest-pain" name="chestPain">
+                                <option value="">请选择</option>
+                                <option value="不痛">不痛</option>
+                                <option value="偶尔痛">偶尔痛</option>
+                                <option value="经常痛">经常痛</option>
+                                <option value="很痛">很痛</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bad-breath">有无口气？</label>
+                            <select id="bad-breath" name="badBreath">
+                                <option value="">请选择</option>
+                                <option value="没有口气">没有口气</option>
+                                <option value="有点口气">有点口气</option>
+                                <option value="口气重">口气重</option>
+                                <option value="口气很重">口气很重</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="chest-qi-block">胸口有没有觉得有气顶着？</label>
+                            <select id="chest-qi-block" name="chestQiBlock">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="偶尔有">偶尔有</option>
+                                <option value="经常有">经常有</option>
+                                <option value="一直有">一直有</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="chest-burning">胸口有没有火烧火燎的感觉？</label>
+                            <select id="chest-burning" name="chestBurning">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="偶尔有">偶尔有</option>
+                                <option value="经常有">经常有</option>
+                                <option value="很明显">很明显</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="heart-pain">心口疼不疼？</label>
+                            <select id="heart-pain" name="heartPain">
+                                <option value="">请选择</option>
+                                <option value="不疼">不疼</option>
+                                <option value="偶尔疼">偶尔疼</option>
+                                <option value="经常疼">经常疼</option>
+                                <option value="很疼">很疼</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 饮食情况 -->
+                    <div class="section">
+                        <h3>六、饮食情况</h3>
+                        <div class="form-group">
+                            <label for="want-drink-water">口渴想不想喝水？</label>
+                            <select id="want-drink-water" name="wantDrinkWater">
+                                <option value="">请选择</option>
+                                <option value="不渴不想喝">不渴不想喝</option>
+                                <option value="渴了想喝">渴了想喝</option>
+                                <option value="不渴也想喝">不渴也想喝</option>
+                                <option value="渴了不想喝">渴了不想喝</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="water-quench-thirst">喝水能不能解渴？</label>
+                            <select id="water-quench-thirst" name="waterQuenchThirst">
+                                <option value="">请选择</option>
+                                <option value="能解渴">能解渴</option>
+                                <option value="不能解渴">不能解渴</option>
+                                <option value="部分解渴">部分解渴</option>
+                                <option value="不喝水">不喝水</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="drink-more-than-usual">比平时爱喝水吗？</label>
+                            <select id="drink-more-than-usual" name="drinkMoreThanUsual">
+                                <option value="">请选择</option>
+                                <option value="比平时喝得多">比平时喝得多</option>
+                                <option value="和平时一样">和平时一样</option>
+                                <option value="比平时喝得少">比平时喝得少</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="water-temperature-prefer">喝水喜冷喜热？</label>
+                            <select id="water-temperature-prefer" name="waterTemperaturePrefer">
+                                <option value="">请选择</option>
+                                <option value="喜欢热水">喜欢热水</option>
+                                <option value="喜欢冷水">喜欢冷水</option>
+                                <option value="温水">温水</option>
+                                <option value="无所谓">无所谓</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="water-discomfort">喝热水（或凉水）后有没有身体不舒服？</label>
+                            <select id="water-discomfort" name="waterDiscomfort">
+                                <option value="">请选择</option>
+                                <option value="没有不舒服">没有不舒服</option>
+                                <option value="喝热水不舒服">喝热水不舒服</option>
+                                <option value="喝凉水不舒服">喝凉水不舒服</option>
+                                <option value="都不舒服">都不舒服</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appetite">食欲怎样？</label>
+                            <select id="appetite" name="appetite">
+                                <option value="">请选择</option>
+                                <option value="食欲很好">食欲很好</option>
+                                <option value="食欲正常">食欲正常</option>
+                                <option value="食欲不振">食欲不振</option>
+                                <option value="没有食欲">没有食欲</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="food-temperature-prefer">饮食喜冷喜热？</label>
+                            <select id="food-temperature-prefer" name="foodTemperaturePrefer">
+                                <option value="">请选择</option>
+                                <option value="喜欢热食">喜欢热食</option>
+                                <option value="喜欢冷食">喜欢冷食</option>
+                                <option value="温热食物">温热食物</option>
+                                <option value="无所谓">无所谓</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stomach-bloating">胃胀不胀？</label>
+                            <select id="stomach-bloating" name="stomachBloating">
+                                <option value="">请选择</option>
+                                <option value="不胀">不胀</option>
+                                <option value="偶尔胀">偶尔胀</option>
+                                <option value="经常胀">经常胀</option>
+                                <option value="持续胀">持续胀</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vomiting">有没有呕吐？</label>
+                            <select id="vomiting" name="vomiting">
+                                <option value="">请选择</option>
+                                <option value="没有呕吐">没有呕吐</option>
+                                <option value="偶尔呕吐">偶尔呕吐</option>
+                                <option value="经常呕吐">经常呕吐</option>
+                                <option value="想吐吐不出">想吐吐不出</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 二便情况 -->
+                    <div class="section">
+                        <h3>七、二便情况</h3>
+                        <div class="form-group">
+                            <label for="bowel-frequency">大便次数？</label>
+                            <select id="bowel-frequency" name="bowelFrequency">
+                                <option value="">请选择</option>
+                                <option value="一日一次">一日一次</option>
+                                <option value="一日两次">一日两次</option>
+                                <option value="两三天一次">两三天一次</option>
+                                <option value="一周一次">一周一次</option>
+                                <option value="一日多次">一日多次</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bowel-color">大便颜色？</label>
+                            <select id="bowel-color" name="bowelColor">
+                                <option value="">请选择</option>
+                                <option value="黄色">黄色</option>
+                                <option value="棕色">棕色</option>
+                                <option value="黑色">黑色</option>
+                                <option value="绿色">绿色</option>
+                                <option value="白色">白色</option>
+                                <option value="带血">带血</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bowel-shape">大便形状？</label>
+                            <select id="bowel-shape" name="bowelShape">
+                                <option value="">请选择</option>
+                                <option value="条形">条形</option>
+                                <option value="成滩">成滩</option>
+                                <option value="羊屎蛋状">羊屎蛋状</option>
+                                <option value="前干后稀">前干后稀</option>
+                                <option value="水样">水样</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bowel-sticky">大便粘不粘马桶？</label>
+                            <select id="bowel-sticky" name="bowelSticky">
+                                <option value="">请选择</option>
+                                <option value="不粘">不粘</option>
+                                <option value="有时粘">有时粘</option>
+                                <option value="经常粘">经常粘</option>
+                                <option value="非常粘">非常粘</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="constipation">是否便秘？</label>
+                            <select id="constipation" name="constipation">
+                                <option value="">请选择</option>
+                                <option value="不便秘">不便秘</option>
+                                <option value="偶尔便秘">偶尔便秘</option>
+                                <option value="经常便秘">经常便秘</option>
+                                <option value="严重便秘">严重便秘</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="diarrhea">是否腹泻？</label>
+                            <select id="diarrhea" name="diarrhea">
+                                <option value="">请选择</option>
+                                <option value="不腹泻">不腹泻</option>
+                                <option value="偶尔腹泻">偶尔腹泻</option>
+                                <option value="经常腹泻">经常腹泻</option>
+                                <option value="水泻">水泻</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bowel-smell">大便气味臭吗？</label>
+                            <select id="bowel-smell" name="bowelSmell">
+                                <option value="">请选择</option>
+                                <option value="不臭">不臭</option>
+                                <option value="轻微臭">轻微臭</option>
+                                <option value="酸臭">酸臭</option>
+                                <option value="腥臭">腥臭</option>
+                                <option value="非常臭">非常臭</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="urine-color">小便颜色？</label>
+                            <select id="urine-color" name="urineColor">
+                                <option value="">请选择</option>
+                                <option value="透明">透明</option>
+                                <option value="乳白">乳白</option>
+                                <option value="淡黄">淡黄</option>
+                                <option value="茶色">茶色</option>
+                                <option value="泡沫混浊尿">泡沫混浊尿</option>
+                                <option value="血尿">血尿</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="urine-frequency">小便次数？</label>
+                            <input type="text" id="urine-frequency" name="urineFrequency" placeholder="如：一天5-6次">
+                        </div>
+                        <div class="form-group">
+                            <label for="urine-amount">小便量多少？</label>
+                            <select id="urine-amount" name="urineAmount">
+                                <option value="">请选择</option>
+                                <option value="很少">很少</option>
+                                <option value="正常">正常</option>
+                                <option value="较多">较多</option>
+                                <option value="很多">很多</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="urine-hot">小便发烫吗？</label>
+                            <select id="urine-hot" name="urineHot">
+                                <option value="">请选择</option>
+                                <option value="不烫">不烫</option>
+                                <option value="偶尔烫">偶尔烫</option>
+                                <option value="经常烫">经常烫</option>
+                                <option value="非常烫">非常烫</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="night-urine">夜尿几次？</label>
+                            <select id="night-urine" name="nightUrine">
+                                <option value="">请选择</option>
+                                <option value="0次">0次</option>
+                                <option value="1次">1次</option>
+                                <option value="2次">2次</option>
+                                <option value="3次以上">3次以上</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 气血淤滞 -->
+                    <div class="section">
+                        <h3>八、气血淤滞现象</h3>
+                        <div class="form-group">
+                            <label for="breast-hyperplasia">乳腺增生？</label>
+                            <select id="breast-hyperplasia" name="breastHyperplasia">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="有">有</option>
+                                <option value="不清楚">不清楚</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="lumps">包块？</label>
+                            <select id="lumps" name="lumps">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="有小包块">有小包块</option>
+                                <option value="有大包块">有大包块</option>
+                                <option value="多个包块">多个包块</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="abdominal-fat">腰腹赘肉？</label>
+                            <select id="abdominal-fat" name="abdominalFat">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="少量">少量</option>
+                                <option value="较多">较多</option>
+                                <option value="很多">很多</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ovarian-cyst">卵巢囊肿？</label>
+                            <select id="ovarian-cyst" name="ovarianCyst">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="有">有</option>
+                                <option value="不清楚">不清楚</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fatty-liver">脂肪肝？</label>
+                            <select id="fatty-liver" name="fattyLiver">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="轻度">轻度</option>
+                                <option value="中度">中度</option>
+                                <option value="重度">重度</option>
+                                <option value="不清楚">不清楚</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="other-medical-issues">其他西医检查发现的问题：</label>
+                            <input type="text" id="other-medical-issues" name="otherMedicalIssues" placeholder="请填写其他检查结果">
+                        </div>
+                        <div class="form-group">
+                            <label for="sudden-moles">突发的痣？</label>
+                            <select id="sudden-moles" name="suddenMoles">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="有新增">有新增</option>
+                                <option value="有变化">有变化</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="acne">痘痘？</label>
+                            <select id="acne" name="acne">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="偶尔有">偶尔有</option>
+                                <option value="经常有">经常有</option>
+                                <option value="很多">很多</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="spots">旑？</label>
+                            <select id="spots" name="spots">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="少量">少量</option>
+                                <option value="较多">较多</option>
+                                <option value="很多">很多</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mental-physical">精神体力如何？</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="无精打采"> 无精打采</label>
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="没兴趣"> 没兴趣</label>
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="想睡觉"> 想睡觉</label>
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="喜动"> 喜动</label>
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="喜静"> 喜静</label>
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="喜卧"> 喜卧</label>
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="容易劳累"> 容易劳累</label>
+                                <label><input type="checkbox" name="mentalPhysicalSymptoms" value="饭后困"> 饭后困</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="emotion">情绪如何？</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="emotionSymptoms" value="喜"> 喜</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="怒"> 怒</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="忧"> 忧</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="思"> 思</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="悲"> 悲</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="恐"> 恐</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="惊"> 惊</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="急躁"> 急躁</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="抑郁"> 抑郁</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="心情烦乱"> 心情烦乱</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="生闷气"> 生闷气</label>
+                                <label><input type="checkbox" name="emotionSymptoms" value="常叹息"> 常叹息</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="sleep-quality">睡眠如何？</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="sleepSymptoms" value="入睡难"> 入睡难</label>
+                                <label><input type="checkbox" name="sleepSymptoms" value="易醒"> 易醒</label>
+                                <label><input type="checkbox" name="sleepSymptoms" value="多梦"> 多梦</label>
+                                <label><input type="checkbox" name="sleepSymptoms" value="睡眠质量好"> 睡眠质量好</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="wake-time">大约几点醒？</label>
+                            <input type="time" id="wake-time" name="wakeTime">
+                        </div>
+                    </div>
+
+                    <!-- 妇科 -->
+                    <div class="section">
+                        <h3>九、妇科经带胎产</h3>
+                        <div class="form-group">
+                            <label for="menstrual-delay">月经延期吗？</label>
+                            <select id="menstrual-delay" name="menstrualDelay">
+                                <option value="">请选择</option>
+                                <option value="不延期">不延期</option>
+                                <option value="偶尔延期">偶尔延期</option>
+                                <option value="经常延期">经常延期</option>
+                                <option value="长期延期">长期延期</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="menstrual-early">月经提前吗？</label>
+                            <select id="menstrual-early" name="menstrualEarly">
+                                <option value="">请选择</option>
+                                <option value="不提前">不提前</option>
+                                <option value="偶尔提前">偶尔提前</option>
+                                <option value="经常提前">经常提前</option>
+                                <option value="长期提前">长期提前</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="menstrual-volume">月经血量？</label>
+                            <select id="menstrual-volume" name="menstrualVolume">
+                                <option value="">请选择</option>
+                                <option value="很少">很少</option>
+                                <option value="正常">正常</option>
+                                <option value="较多">较多</option>
+                                <option value="很多">很多</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="menstrual-clots">有黑血块吗？</label>
+                            <select id="menstrual-clots" name="menstrualClots">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="偶尔有">偶尔有</option>
+                                <option value="经常有">经常有</option>
+                                <option value="很多">很多</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vaginal-discharge-color">白带颜色？</label>
+                            <select id="vaginal-discharge-color" name="vaginalDischargeColor">
+                                <option value="">请选择</option>
+                                <option value="透明">透明</option>
+                                <option value="白色">白色</option>
+                                <option value="黄色">黄色</option>
+                                <option value="绿色">绿色</option>
+                                <option value="褐色">褐色</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dysmenorrhea">痛经吗？</label>
+                            <select id="dysmenorrhea" name="dysmenorrhea">
+                                <option value="">请选择</option>
+                                <option value="不痛经">不痛经</option>
+                                <option value="轻微痛经">轻微痛经</option>
+                                <option value="中度痛经">中度痛经</option>
+                                <option value="严重痛经">严重痛经</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="menstrual-duration">月经几天净？</label>
+                            <select id="menstrual-duration" name="menstrualDuration">
+                                <option value="">请选择</option>
+                                <option value="3天以内">3天以内</option>
+                                <option value="4-5天">4-5天</option>
+                                <option value="6-7天">6-7天</option>
+                                <option value="8天以上">8天以上</option>
+                                <option value="不适用">不适用（男性）</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 儿童必填 -->
+                    <div class="section">
+                        <h3>十、儿童必填（积食）</h3>
+                        <div class="form-group">
+                            <label for="child-appetite-change">发病前后食欲变化？</label>
+                            <select id="child-appetite-change" name="childAppetiteChange">
+                                <option value="">请选择</option>
+                                <option value="没有变化">没有变化</option>
+                                <option value="食欲增加">食欲增加</option>
+                                <option value="食欲减少">食欲减少</option>
+                                <option value="完全不想吃">完全不想吃</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-tongue-coating">舌苔厚不厚？</label>
+                            <select id="child-tongue-coating" name="childTongueCoating">
+                                <option value="">请选择</option>
+                                <option value="不厚">不厚</option>
+                                <option value="较厚">较厚</option>
+                                <option value="很厚">很厚</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-bad-breath">有没有口气？</label>
+                            <select id="child-bad-breath" name="childBadBreath">
+                                <option value="">请选择</option>
+                                <option value="没有口气">没有口气</option>
+                                <option value="有轻微口气">有轻微口气</option>
+                                <option value="口气较重">口气较重</option>
+                                <option value="口气很重">口气很重</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-stomach-press">胃部是否不让按？</label>
+                            <select id="child-stomach-press" name="childStomachPress">
+                                <option value="">请选择</option>
+                                <option value="让按">让按</option>
+                                <option value="不让按">不让按</option>
+                                <option value="按了会哭">按了会哭</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-stomach-lump">胃部有没有硬块？</label>
+                            <select id="child-stomach-lump" name="childStomachLump">
+                                <option value="">请选择</option>
+                                <option value="没有硬块">没有硬块</option>
+                                <option value="有小硬块">有小硬块</option>
+                                <option value="有大硬块">有大硬块</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-recent-food">最近吃的啥？</label>
+                            <input type="text" id="child-recent-food" name="childRecentFood" placeholder="请描述最近吃的食物（儿童专用）">
+                        </div>
+                        <div class="form-group">
+                            <label for="child-hard-digest">有没有不容易消化的？</label>
+                            <select id="child-hard-digest" name="childHardDigest">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="吃了肉类">吃了肉类</option>
+                                <option value="吃了油腻食物">吃了油腻食物</option>
+                                <option value="吃了甜食">吃了甜食</option>
+                                <option value="吃了生冷食物">吃了生冷食物</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-overeating">最近3天有没有吃多吃撑到？</label>
+                            <select id="child-overeating" name="childOvereating">
+                                <option value="">请选择</option>
+                                <option value="没有">没有</option>
+                                <option value="吃多了一次">吃多了一次</option>
+                                <option value="吃撑了一次">吃撑了一次</option>
+                                <option value="经常吃多">经常吃多</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-stomach-hot">小朋友自己觉得肚子热吗？</label>
+                            <select id="child-stomach-hot" name="childStomachHot">
+                                <option value="">请选择</option>
+                                <option value="不热">不热</option>
+                                <option value="有点热">有点热</option>
+                                <option value="很热">很热</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-want-cold-water">有没有要求要喝凉水？</label>
+                            <select id="child-want-cold-water" name="childWantColdWater">
+                                <option value="">请选择</option>
+                                <option value="不想喝凉水">不想喝凉水</option>
+                                <option value="偶尔想喝">偶尔想喝</option>
+                                <option value="经常要喝">经常要喝</option>
+                                <option value="一直要喝">一直要喝</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-teeth-grinding">有没有磨牙？</label>
+                            <select id="child-teeth-grinding" name="childTeethGrinding">
+                                <option value="">请选择</option>
+                                <option value="没有磨牙">没有磨牙</option>
+                                <option value="偶尔磨牙">偶尔磨牙</option>
+                                <option value="经常磨牙">经常磨牙</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-sleep-quality">睡眠情况？</label>
+                            <select id="child-sleep-quality" name="childSleepQuality">
+                                <option value="">请选择</option>
+                                <option value="睡眠很好">睡眠很好</option>
+                                <option value="入睡难">入睡难</option>
+                                <option value="易醒">易醒</option>
+                                <option value="多梦">多梦</option>
+                                <option value="睡不安稳">睡不安稳</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-kick-blanket">睡觉踢不踢被子？</label>
+                            <select id="child-kick-blanket" name="childKickBlanket">
+                                <option value="">请选择</option>
+                                <option value="不踢被子">不踢被子</option>
+                                <option value="偶尔踢">偶尔踢</option>
+                                <option value="经常踢">经常踢</option>
+                                <option value="一直踢">一直踢</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-restless-sleep">有没有扭来扭去不好好睡觉？</label>
+                            <select id="child-restless-sleep" name="childRestlessSleep">
+                                <option value="">请选择</option>
+                                <option value="睡眠安稳">睡眠安稳</option>
+                                <option value="偶尔不安">偶尔不安</option>
+                                <option value="经常扭动">经常扭动</option>
+                                <option value="一直不安">一直不安</option>
+                                <option value="不适用">不适用（成人）</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 舌照 -->
+                    <div class="section">
+                        <h3>十一、舌照</h3>
+                        <div class="form-group">
+                            <label for="tongue-image">请上传舌头照片：</label>
+                            <div class="image-upload-area">
+                                <input type="file" id="tongue-image" name="tongueImage" accept="image/*" capture="camera">
+                                <div class="upload-tips">
+                                    <h4>拍照要求：</h4>
+                                    <ul>
+                                        <li>使用自然光源，面对光线</li>
+                                        <li>使用后摄像头拍摄</li>
+                                        <li>关闭美颜功能</li>
+                                        <li>舌头占满整个屏幕，细节清晰</li>
+                                        <li>确认舌苔颜色和真实情况一样</li>
+                                    </ul>
+                                    <p class="warning">注意：刚吃完东西或喝了水不要拍，一个小时后再拍</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 脉象 -->
+                    <div class="section">
+                        <h3>十二、脉象</h3>
+                        <div class="pulse-instructions">
+                            <h4>摸脉方法说明：</h4>
+                            <p>请平静下来<strong>10分钟</strong>后再摸脉。分别描述左右手脉情况：</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-light-touch">轻摸能摸到吗？</label>
+                            <select id="pulse-light-touch" name="pulseLightTouch">
+                                <option value="">请选择</option>
+                                <option value="能摸到">能摸到</option>
+                                <option value="摸不到">摸不到</option>
+                                <option value="左手能摸到">左手能摸到</option>
+                                <option value="右手能摸到">右手能摸到</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-medium-touch">稍微用力能摸到吗？</label>
+                            <select id="pulse-medium-touch" name="pulseMediumTouch">
+                                <option value="">请选择</option>
+                                <option value="能摸到">能摸到</option>
+                                <option value="摸不到">摸不到</option>
+                                <option value="左手能摸到">左手能摸到</option>
+                                <option value="右手能摸到">右手能摸到</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-heavy-touch">再加点力（重按）能摸到吗？</label>
+                            <select id="pulse-heavy-touch" name="pulseHeavyTouch">
+                                <option value="">请选择</option>
+                                <option value="能摸到">能摸到</option>
+                                <option value="摸不到">摸不到</option>
+                                <option value="左手能摸到">左手能摸到</option>
+                                <option value="右手能摸到">右手能摸到</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-strength">摸到脉后感觉脉是有力还是无力？</label>
+                            <select id="pulse-strength" name="pulseStrength">
+                                <option value="">请选择</option>
+                                <option value="有力">有力</option>
+                                <option value="无力">无力</option>
+                                <option value="一般">一般</option>
+                                <option value="左有力右无力">左有力右无力</option>
+                                <option value="左无力右有力">左无力右有力</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-speed">脉跳动的快还是慢？</label>
+                            <select id="pulse-speed" name="pulseSpeed">
+                                <option value="">请选择</option>
+                                <option value="快">快</option>
+                                <option value="慢">慢</option>
+                                <option value="正常">正常</option>
+                                <option value="左快右慢">左快右慢</option>
+                                <option value="左慢右快">左慢右快</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-rate">大概每分钟多少次？</label>
+                            <input type="number" id="pulse-rate" name="pulseRate" min="40" max="150" placeholder="请输入数字">
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-thickness">脉感觉粗还是细？</label>
+                            <select id="pulse-thickness" name="pulseThickness">
+                                <option value="">请选择</option>
+                                <option value="粗（像筷子）">粗（像筷子）</option>
+                                <option value="中等（像数据线）">中等（像数据线）</option>
+                                <option value="细（像缝衣线）">细（像缝衣线）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-rhythm">手指指腹感觉到脉在同时跳动？还是一前一后跳动？</label>
+                            <select id="pulse-rhythm" name="pulseRhythm">
+                                <option value="">请选择</option>
+                                <option value="同时跳动">同时跳动</option>
+                                <option value="一前一后跳动">一前一后跳动</option>
+                                <option value="不规律">不规律</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse-difference">左右手脉有什么不同？</label>
+                            <textarea id="pulse-difference" name="pulseDifference" rows="2" placeholder="请描述左右手脉的不同之处"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 药茶方案 -->
+                    <div class="section">
+                        <h3>十三、原先建议过的药茶方案</h3>
+                        <div class="form-group">
+                            <label for="previous-treatment">之前的治疗方案或建议：</label>
+                            <textarea id="previous-treatment" name="previousTreatment" rows="3" placeholder="如有之前的药茶方案请详细描述"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">提交问卷</button>
+                        <button type="button" id="save-draft" class="btn-secondary">保存草稿</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 后台管理页面 -->
+        <div id="admin-page" class="page">
+            <div class="container">
+                <!-- 登录界面 -->
+                <div id="admin-login" class="admin-login">
+                    <div class="login-card">
+                        <h2>后台管理登录</h2>
+                        <form id="admin-login-form">
+                            <div class="form-group">
+                                <label for="admin-password">管理员密码：</label>
+                                <input type="password" id="admin-password" name="password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">登录</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 管理界面 -->
+                <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+                    <div class="admin-nav">
+                        <button id="questions-mgmt-btn" class="admin-nav-btn active">问题管理</button>
+                        <button id="results-view-btn" class="admin-nav-btn">结果查看</button>
+                        <button id="logout-btn" class="admin-nav-btn logout">退出登录</button>
+                    </div>
+
+                    <!-- 问题管理 -->
+                    <div id="questions-management" class="admin-section active">
+                        <h3>问题管理</h3>
+                        <div class="questions-list">
+                            <!-- 动态生成问题列表 -->
+                        </div>
+                    </div>
+
+                    <!-- 结果查看 -->
+                    <div id="results-view" class="admin-section">
+                        <h3>问卷结果查看</h3>
+                        <div class="results-filter">
+                            <input type="date" id="date-filter" placeholder="按日期筛选">
+                            <input type="text" id="name-filter" placeholder="按姓名搜索">
+                            <button id="export-all" class="btn-secondary">导出所有结果</button>
+                        </div>
+                        <div class="results-list">
+                            <!-- 动态生成结果列表 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div id="result-page" class="page">
+            <div class="container">
+                <div class="result-header">
+                    <h2>问卷结果</h2>
+                    <div class="result-actions">
+                        <button id="download-pdf" class="btn-primary">下载报告</button>
+                        <button id="download-word" class="btn-secondary">下载数据</button>
+                        <button id="back-to-questionnaire" class="btn-secondary">返回问卷</button>
+                    </div>
+                </div>
+                <div id="result-content" class="result-content">
+                    <!-- 动态生成结果内容 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
